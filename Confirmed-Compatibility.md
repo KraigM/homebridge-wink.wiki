@@ -1,0 +1,2 @@
+I can confirm that if you have your Nest account integrated with your Wink account you do have access to smoke and carbon monoxide detection with your Nest Protects.
+I also can confirm if you have your ecobee3 integrated with your Wink account you have access to using it as a thermostat as well as access to the occupancy sensors that can be purchased separately from the thermostat
