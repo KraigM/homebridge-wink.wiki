@@ -1,2 +1,2 @@
 Welcome to the homebridge-wink wiki!
-I can confirm if you have your Nest account hooked up to your Wink that Nest Protect thermostat access is granted to show carbon monoxide and Smoke detection. I also can confirm that if you have your ecobee3 tied into your Wink you also have access to edit and change temperatures along with using the external sensors as occupancy detectors.
+Check out the different pages for confirm device compatibility
