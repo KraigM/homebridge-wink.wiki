@@ -217,6 +217,6 @@ object_type": "binary_switch",
 			"blacklisted_readings": []
 		}
 
-5.Let's skip to sending a command to the hub locally. Unfortunately whenever I try and run the cUrl command I am returned with a an SSL error saying something is wrong with my certificate.  Also the bearer token it sends is different than the one used to communicate with the Wink API. It also seems to connect at some point locally to the Wink Relay.
+5.Let's skip to sending a command to the hub locally. Unfortunately whenever I try and run the cUrl command I am returned with a an SSL error saying something is wrong with my certificate so if you want to connect with the hub you most run the cURL command with option `-k`.  Also the bearer token it sends is different than the one used to communicate with the Wink API. It also seems to connect at some point locally to the Wink Relay.
 
-* cURL: `curl -H 'Host: 192.168.1.29:8888' -H 'Content-Type: application/json' -H 'Accept: */*' -H 'User-Agent: Wink/5.5 (iPhone; iOS 10.2; Scale/2.00)' -H 'Accept-Language: en;q=1, el;q=0.9' -H 'Authorization: Bearer ' --data-binary '{"desired_state":{"powered":false,"brightness":1},"nonce":1230276045}' -X PUT --compressed 'https://192.168.1.29:8888/light_bulbs/8'`
+* cURL without insecure option: `curl -H 'Host: 192.168.1.29:8888' -H 'Content-Type: application/json' -H 'Accept: */*' -H 'User-Agent: Wink/5.5 (iPhone; iOS 10.2; Scale/2.00)' -H 'Accept-Language: en;q=1, el;q=0.9' -H 'Authorization: Bearer ' --data-binary '{"desired_state":{"powered":false,"brightness":1},"nonce":1230276045}' -X PUT --compressed 'https://192.168.1.29:8888/light_bulbs/8'`
