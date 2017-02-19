@@ -226,5 +226,6 @@ object_type": "binary_switch",
 *cUrl: `curl -H 'Host: 192.168.1.29:8888' -H 'Authorization: Bearer ' -H 'Accept: */*' -H 'Accept-Language: en;q=1' -H 'User-Agent: Wink/5.4 (iPad; iOS 8.2; Scale/2.00)' --compressed 'https://192.168.1.29:8888/devices'`
 
 5.2 How to find your local Key.
-cURL: curl -H 'Host: api.wink.com' -H 'Accept: */*'  --data-binary '{"local_control_id":"[This can be found when you poll api.wink.com/users/me/wink_devices]","scope":"local_control","grant_type":"refresh_token","refresh_token":"[Use the refresh you generated when you first logged in step 1] ", "client_secret":"xxxxxx","client_id":"xxxxx"}' --compressed 'https://api.wink.com/oauth2/token'
+cURL: `curl -H 'Host: api.wink.com' -H 'Accept: */*'  --data-binary '{"local_control_id":"[This can be found when you poll api.wink.com/users/me/wink_devices]","scope":"local_control","grant_type":"refresh_token","refresh_token":"[Use the refresh you generated when you first logged in step 1] ", "client_secret":"xxxxxx","client_id":"xxxxx"}' --compressed 'https://api.wink.com/oauth2/token'`
+
 *This then retuned another access key which can be used to connect to the hub locally. The refresh token returned doesn't change from the one included in the request. It also included a `scopes` string but I have yet to figure out the purpose of it.
