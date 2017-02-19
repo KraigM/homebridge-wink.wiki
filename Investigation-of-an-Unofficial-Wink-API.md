@@ -2,7 +2,7 @@ Yesterday I(@appletechy) was able to bypass Wink's SSL pinning and was able to s
 
 1. Step 1. Logging into Wink:
 
-* cURL: `curl -H 'Host: api.wink.com' -H 'Accept: */*' -H 'X-CLIENT-VERSION: IOS-10.2' -H 'Accept-Language: en;q=1, el;q=0.9' -H 'X-API-VERSION: 1.0' -H 'Date: Sat, 18 Feb 2017 11:55:15 MST' -H 'X-DEVICE-IDENTIFIER: device identifier' -H 'User-Agent: Manufacturer/Apple-iPhone8_1 iOS/10.2 WinkiOS/5.5.0.20-production-release (Scale/2.00)' -H 'Content-Type: application/json' --data-binary '{"client_id":"quirky_wink_ios_app","username":"email address","password":"password","client_secret":"CODE","grant_type":"password"}' --compressed 'https://api.wink.com/oauth2/token'`
+* cURL: `curl -H 'Host: api.wink.com' -H 'Accept: */*'  --data-binary '{"client_id":"xxxxxx","username":"email address","password":"password","client_secret":"CODE","grant_type":"password"}' --compressed 'https://api.wink.com/oauth2/token'`
 
 * What has been removed: device identifier(this appears unnecessary entirely as requests are still processed even if i don't even include that field), client id, username/password, along with my client secret.
 
@@ -99,7 +99,7 @@ Yesterday I(@appletechy) was able to bypass Wink's SSL pinning and was able to s
 
 3. It then tries to see what connected products you have integrated into the Wink app.
 
-* cURL: `curl -H 'Host: api.wink.com' -H 'X-CLIENT-VERSION: IOS-10.2' -H 'Accept: */*' -H 'Date: Sat, 18 Feb 2017 11:54:27 MST' -H 'X-API-VERSION: 1.0' -H 'X-DEVICE-IDENTIFIER: ' -H 'User-Agent: Manufacturer/Apple-iPhone8_1 iOS/10.2 WinkiOS/5.5.0.20-production-release (Scale/2.00)' -H 'Accept-Language: en;q=1, el;q=0.9' -H 'Authorization: Bearer ' --compressed 'https://api.wink.com/users/me/linked_services'`
+* cURL: `curl -H 'Host: api.wink.com' ' -H 'Accept: */*' -H 'Authorization: Bearer ' --compressed 'https://api.wink.com/users/me/linked_services'`
 
 * The pubbnub suscribe key never seems to change but the channel key is unique per device, and changed depending on the device, such as LightSwitch1 will have a different channel than LighSwitch2,etc.
 
@@ -107,7 +107,7 @@ Yesterday I(@appletechy) was able to bypass Wink's SSL pinning and was able to s
 
 4. It pulls data for all the devices connected to your account.
 
-* cURL: `curl -H 'Host: api.wink.com' -H 'X-CLIENT-VERSION: IOS-10.2' -H 'Accept: */*' -H 'Date: Sat, 18 Feb 2017 11:54:27 MST' -H 'X-API-VERSION: 1.0' -H 'X-DEVICE-IDENTIFIER: ' -H 'User-Agent: Manufacturer/Apple-iPhone8_1 iOS/10.2 WinkiOS/5.5.0.20-production-release (Scale/2.00)' -H 'Accept-Language: en;q=1, el;q=0.9' -H 'Authorization: Bearer ' --compressed 'https://api.wink.com/users/me/wink_devices'`
+* cURL: `curl -H 'Host: api.wink.com' -H 'Accept: */*' -H ' -H 'Authorization: Bearer ' --compressed 'https://api.wink.com/users/me/wink_devices'`
 
 * This then returns the varying different field for all devices connected, the ones that seem to always be listed are : "Object Type", "Object ID", The connection status of the device, along with the pub nub channel.
 
@@ -143,7 +143,7 @@ Yesterday I(@appletechy) was able to bypass Wink's SSL pinning and was able to s
 			"mac_address_updated_at": 1487384805.4154928,
 			"zigbee_mac_address": "00000000",
 			"zigbee_mac_address_updated_at": 1487384817.3780499,
-			"ip_address": "192.168.1.29",
+			**"ip_address": "192.168.1.29",**
 			"ip_address_updated_at": 1487384805.4154928,
 			"hub_version": "00.01",
 			"hub_version_updated_at": 1487384805.4154928,
@@ -159,7 +159,7 @@ Yesterday I(@appletechy) was able to bypass Wink's SSL pinning and was able to s
 			"remote_pairable_updated_at": 1470346311.279153,
 			"local_control_public_key_hash": "A3:99:C1:3D",
 			"local_control_public_key_hash_updated_at": 1487384816.9427545,
-			"local_control_id": "3e",
+			**"local_control_id": "3e"**,
 			"local_control_id_updated_at": 1487384816.9427545,
 			"desired_pairing_mode_updated_at": 1485733610.06795,
 			"desired_pairing_device_type_selector_updated_at": 1485733593.307652,
@@ -207,7 +207,7 @@ Yesterday I(@appletechy) was able to bypass Wink's SSL pinning and was able to s
 	}, 
 4. A request is sent to find all the different groups you have, most importantly it lists the **local ids** for the devices
 
-* cURL: `curl -H 'Host: api.wink.com' -H 'X-CLIENT-VERSION: IOS-10.2' -H 'Accept: */*' -H 'Date: Sat, 18 Feb 2017 11:54:27 MST' -H 'X-API-VERSION: 1.0' -H 'X-DEVICE-IDENTIFIER: ' -H 'User-Agent: Manufacturer/Apple-iPhone8_1 iOS/10.2 WinkiOS/5.5.0.20-production-release (Scale/2.00)' -H 'Accept-Language: en;q=1, el;q=0.9' -H 'Authorization: Bearer ' --compressed 'https://api.wink.com/users/me/groups'`
+* cURL: `curl -H 'Host: api.wink.com' -H 'Accept: */*' -H 'Authorization: Bearer ' --compressed 'https://api.wink.com/users/me/groups'`
 
 * Example of returned data:
 object_type": "binary_switch",
@@ -219,8 +219,12 @@ object_type": "binary_switch",
 
 5.Let's skip to sending a command to the hub locally. Unfortunately whenever I try and run the cUrl command I am returned with a an SSL error saying something is wrong with my certificate so if you want to connect with the hub you most run the cURL command with option `-k`.  Also the bearer token it sends is different than the one used to communicate with the Wink API. It also seems to connect at some point locally to the Wink Relay.
 
-* cURL without insecure option: `curl -H 'Host: 192.168.1.29:8888' -H 'Content-Type: application/json' -H 'Accept: */*' -H 'User-Agent: Wink/5.5 (iPhone; iOS 10.2; Scale/2.00)' -H 'Accept-Language: en;q=1, el;q=0.9' -H 'Authorization: Bearer ' --data-binary '{"desired_state":{"powered":false,"brightness":1},"nonce":1230276045}' -X PUT --compressed 'https://192.168.1.29:8888/light_bulbs/8'`
+* cURL without including insecure option: `curl -H 'Host: 192.168.1.29:8888' -H 'Authorization: Bearer ' --data-binary '{"desired_state":{"powered":false,"brightness":1},"nonce":1230276045}' -X PUT --compressed 'https://192.168.1.29:8888/light_bulbs/8'`
 
 5.1. It also queries the hub for all devices unfortunately it appears the name it has tied to the local ids, is the name/brand of the switch. Not the Name you assign to it in the Wink app.
 
 *cUrl: `curl -H 'Host: 192.168.1.29:8888' -H 'Authorization: Bearer ' -H 'Accept: */*' -H 'Accept-Language: en;q=1' -H 'User-Agent: Wink/5.4 (iPad; iOS 8.2; Scale/2.00)' --compressed 'https://192.168.1.29:8888/devices'`
+
+5.2 How to find your local Key.
+cURL: curl -H 'Host: api.wink.com' -H 'Accept: */*'  --data-binary '{"local_control_id":"[This can be found when you poll api.wink.com/users/me/wink_devices]","scope":"local_control","grant_type":"refresh_token","refresh_token":"[Use the refresh you generated when you first logged in step 1] ", "client_secret":"xxxxxx","client_id":"xxxxx"}' --compressed 'https://api.wink.com/oauth2/token'
+*This then retuned another access key which can be used to connect to the hub locally. The refresh token returned doesn't change from the one included in the request. It also included a `scopes` string but I have yet to figure out the purpose of it.
