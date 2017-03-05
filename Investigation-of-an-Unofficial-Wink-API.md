@@ -217,11 +217,11 @@ object_type": "binary_switch",
 			"blacklisted_readings": []
 		}
 
-5.Let's skip to sending a command to the hub locally. Unfortunately whenever I try and run the cUrl command I am returned with a an SSL error saying something is wrong with my certificate so if you want to connect with the hub you most run the cURL command with option `-k`.  Also the bearer token it sends is different than the one used to communicate with the Wink API. It also seems to connect at some point locally to the Wink Relay.
+5.Let's skip to sending a command to the hub locally. Unfortunately whenever I try and run the cUrl command I am returned with a an SSL error saying something is wrong with my certificate so if you want to connect with the hub you most run the cURL command with option `-k`.  Also the bearer token it sends is different than the one used to communicate with the Wink API. It also seems to connect at some point locally to the Wink Relay. Also I haven't found the reason behind the nonce, if you discover there reason I would appreciate if you would let me know.
 
 * cURL without including insecure option: `curl -H 'Host: 192.168.1.29:8888' -H 'Authorization: Bearer ' --data-binary '{"desired_state":{"powered":false,"brightness":1},"nonce":1230276045}' -X PUT --compressed 'https://192.168.1.29:8888/light_bulbs/8'`
 
-5.1. It also queries the hub for all devices unfortunately it appears the name it has tied to the local ids, is the name/brand of the switch. Not the Name you assign to it in the Wink app.
+5.1. It also queries the hub for all devices unfortunately it appears the name it has tied to the local ids, is the name/brand of the switch. Not the name you assign to it in the Wink app.
 
 *cUrl: `curl -H 'Host: 192.168.1.29:8888' -H 'Authorization: Bearer ' -H 'Accept: */*' -H 'Accept-Language: en;q=1' -H 'User-Agent: Wink/5.4 (iPad; iOS 8.2; Scale/2.00)' --compressed 'https://192.168.1.29:8888/devices'`
 
@@ -229,3 +229,4 @@ object_type": "binary_switch",
 cURL: `curl -H 'Host: api.wink.com' -H 'Accept: */*'  --data-binary '{"local_control_id":"[This can be found when you poll api.wink.com/users/me/wink_devices]","scope":"local_control","grant_type":"refresh_token","refresh_token":"[Use the refresh you generated when you first logged in step 1] ", "client_secret":"xxxxxx","client_id":"xxxxx"}' --compressed 'https://api.wink.com/oauth2/token'`
 
 *This then retuned another access key which can be used to connect to the hub locally. The refresh token returned doesn't change from the one included in the request. It also included a `scopes` string but I have yet to figure out the purpose of it.
+* Also if you are trying to send a command to the Cloud and Locally the way it makes sure the command isn't repeated is that it sends the "locally_activated_objects":"object_type": "light_bulb","object_id": "1430172" to the cloud api. This seems to be how it makes sure the command isn't run twice. Also if you seems to only be getting API 1 responses to cloud commands with an API 2 key I found that you must include the User-Agent, otherwise it seems unnecessary.
